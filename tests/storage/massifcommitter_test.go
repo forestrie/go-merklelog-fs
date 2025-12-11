@@ -3,14 +3,14 @@ package storage
 import (
 	"testing"
 
-	"github.com/forestrie/go-merklelog/massifs/storage"
 	fsstorage "github.com/forestrie/go-merklelog-fs/storage"
 	"github.com/forestrie/go-merklelog-provider-testing/mmrtesting"
 	"github.com/forestrie/go-merklelog-provider-testing/providers"
+	"github.com/forestrie/go-merklelog/massifs/storage"
 	"github.com/stretchr/testify/require"
 )
 
-func NewLogBuilderFactory(tc *TestContext) mmrtesting.LogBuilder {
+func NewLogBuilderFactory(tc *TestContext, massifHeight uint8) mmrtesting.LogBuilder {
 	fsopts := fsstorage.Options{}
 	if fsopts.RootDir == "" {
 		fsopts.RootDir = tc.Cfg.RootDir
@@ -18,6 +18,8 @@ func NewLogBuilderFactory(tc *TestContext) mmrtesting.LogBuilder {
 
 	store, err := fsstorage.NewStore(tc.T.Context(), fsopts)
 	require.NoError(tc.T, err)
+	// Note: massifHeight parameter is accepted for interface compatibility
+	// but go-merklelog-fs may not use it yet depending on v2 support status
 
 	builder := mmrtesting.LogBuilder{
 		LeafGenerator: mmrtesting.LeafGenerator{
@@ -39,8 +41,8 @@ func NewLogBuilderFactory(tc *TestContext) mmrtesting.LogBuilder {
 }
 
 func NewBuilderFactory(tc *TestContext) providers.BuilderFactory {
-	return func() mmrtesting.LogBuilder {
-		return NewLogBuilderFactory(tc)
+	return func(massifHeight uint8) mmrtesting.LogBuilder {
+		return NewLogBuilderFactory(tc, massifHeight)
 	}
 }
 
