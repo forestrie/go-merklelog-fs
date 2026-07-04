@@ -99,7 +99,7 @@ func (s *CachingStore) PopulateCache(ctx context.Context) error {
 		if err != nil {
 			return fmt.Errorf("failed to read checkpoint from %s: %w", storagePath, err)
 		}
-		massifIndex := uint32(massifs.MassifIndexFromMMRIndex(s.Opts.StorageOptions.MassifHeight, checkpt.MMRState.MMRSize-1))
+		massifIndex := uint32(massifs.MassifIndexFromMMRIndex(s.Opts.StorageOptions.MassifHeight, checkpt.MMRSize-1))
 
 		s.Selected.CheckpointData[storagePath] = data
 
@@ -149,7 +149,7 @@ func (s *CachingStore) readCheckpoint(storagePath string) (*massifs.Checkpoint, 
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to read massif start from %s: %w", storagePath, err)
 	}
-	checkpt, err := decodeCheckpoint(*s.Opts.StorageOptions.CBORCodec, data)
+	checkpt, err := decodeCheckpoint(data)
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to decode checkpoint from %s: %w", storagePath, err)
 	}
