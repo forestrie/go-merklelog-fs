@@ -6,11 +6,13 @@ toolchain go1.24.4
 
 replace (
 	github.com/datatrails/go-datatrails-common => ../go-datatrails-common
-	github.com/forestrie/go-merklelog-fs => ../go-merklelog-fs
 	github.com/forestrie/go-merklelog-datatrails => ../go-merklelog-datatrails
+	github.com/forestrie/go-merklelog-fs => ../go-merklelog-fs
 	github.com/forestrie/go-merklelog-provider-testing => ../go-merklelog-provider-testing
+	github.com/forestrie/go-merklelog/bloom => ../go-merklelog/bloom
 	github.com/forestrie/go-merklelog/massifs => ../go-merklelog/massifs
 	github.com/forestrie/go-merklelog/mmr => ../go-merklelog/mmr
+	github.com/forestrie/go-merklelog/urkle => ../go-merklelog/urkle
 )
 
 require (
@@ -27,7 +29,9 @@ require (
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
 	github.com/envoyproxy/protoc-gen-validate v1.2.1 // indirect
 	github.com/forestrie/go-merklelog-datatrails v0.0.0-00010101000000-000000000000 // indirect
+	github.com/forestrie/go-merklelog/bloom v0.0.0-20251222122030-95beade3d4ef // indirect
 	github.com/forestrie/go-merklelog/mmr v0.4.0 // indirect
+	github.com/forestrie/go-merklelog/urkle v0.0.0-20251222122030-95beade3d4ef // indirect
 	github.com/fxamacker/cbor/v2 v2.9.0 // indirect
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.23.0 // indirect
 	github.com/ldclabs/cose/go v0.0.0-20221214142927-d22c1cfc2154 // indirect

@@ -7,7 +7,6 @@ import (
 	"os"
 
 	"github.com/forestrie/go-merklelog/massifs"
-	commoncbor "github.com/forestrie/go-merklelog/massifs/cbor"
 	"github.com/forestrie/go-merklelog/massifs/storage"
 )
 
@@ -158,13 +157,10 @@ func decodeStart(data []byte) (*massifs.MassifStart, error) {
 	return ms, nil
 }
 
-func decodeCheckpoint(codec commoncbor.CBORCodec, data []byte) (*massifs.Checkpoint, error) {
-	cachedMessage, unverifiedState, err := massifs.DecodeSignedRoot(codec, data)
+func decodeCheckpoint(data []byte) (*massifs.Checkpoint, error) {
+	checkpt, err := massifs.NewCheckpoint(data)
 	if err != nil {
-		return nil, fmt.Errorf("failed to decode signed root: %w", err)
+		return nil, fmt.Errorf("failed to decode checkpoint receipt: %w", err)
 	}
-	return &massifs.Checkpoint{
-		MMRState:     unverifiedState,
-		Sign1Message: *cachedMessage,
-	}, nil
+	return &checkpt, nil
 }
